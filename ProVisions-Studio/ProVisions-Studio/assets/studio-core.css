@@ -1,0 +1,132 @@
+/* ============================================================
+   PROVISIONS STUDIO — CORE STYLESHEET
+   Shared across every page on the site, regardless of which
+   work it belongs to. Fonts, color tokens, reset, top nav,
+   and footer base. Work-specific visual identity (HUDs,
+   animations, story-specific layout) lives in each work's
+   own theme file — e.g. /origin/ pages load origin-theme.css
+   on top of this.
+   ============================================================ */
+
+/* ===== TOKENS ===== */
+:root {
+  --bg:           #070A12;
+  --bg-card:      #0D1120;
+  --bg-hud:       #080E1C;
+  --bg-bible:     #0A0D1A;
+  --amber:        #F0A030;
+  --amber-mid:    #C07820;
+  --amber-dim:    #5A3A10;
+  --amber-glow:   rgba(240,160,48,0.18);
+  --amber-trace:  rgba(240,160,48,0.06);
+  --text:         #EAE5DA;
+  --text-2:       #8090A8;
+  --text-muted:   #3A4055;
+  --rule:         #151C30;
+  --rule-amber:   #2A1C08;
+  --white:        #FFFFFF;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-label:   'Barlow Condensed', sans-serif;
+  --font-body:    'Lora', serif;
+  --font-mono:    'Space Mono', monospace;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== MAIN WRAPPER — generic content width constraint ===== */
+.wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ===== STUDIO NAV — fixed top bar, appears on every page ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(7,10,18,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 40px;
+  height: 52px;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+  margin-right: auto;
+  text-decoration: none;
+}
+
+nav a:not(.nav-logo) {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 0 20px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+nav a:not(.nav-logo):hover { color: var(--amber); border-bottom-color: var(--amber-dim); }
+
+/* Page content needs top clearance to clear the fixed nav.
+   Use this on any page wrapper that isn't a full-bleed hero. */
+.page-body-offset {
+  padding-top: 52px;
+}
+
+/* ===== GENERIC FOOTER BASE ===== */
+footer {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.footer-sub {
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ===== RESPONSIVE (core) ===== */
+@media (max-width: 680px) {
+  nav { padding: 0 20px; }
+  nav a:not(.nav-logo) { padding: 0 10px; font-size: 9px; }
+  .wrapper { padding: 0 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,161 @@
+<!--
+=====================================================
+PROVISIONS STUDIO — CHAPTER PAGE TEMPLATE
+=====================================================
+This file is NOT meant to be published as-is. It's the
+starter copy for creating a new chapter page within a
+work (like ORIGIN). Duplicate this file, rename it,
+fill in the placeholders marked with [BRACKETS], and
+delete this comment block before publishing.
+
+HOW THE STYLESHEETS STACK (load in this order):
+  1. studio-core.css   — universal: fonts, color tokens,
+                          reset, top nav, footer base.
+                          Same for every work in the studio.
+  2. [work]-theme.css   — the specific work's own visual
+                          identity (HUDs, animations,
+                          unique layout). For ORIGIN this
+                          is origin-theme.css.
+  3. [work]-chrome.css  — small additive navigation styles
+                          specific to that work's chapter
+                          pages (book-bar, prev/next). For
+                          ORIGIN this is origin-chrome.css.
+
+If you're starting a BRAND NEW work, copy origin-theme.css
+and origin-chrome.css as starting points, rename them, and
+build out the new work's own visual identity from there —
+don't edit origin-theme.css directly, or you'll change
+ORIGIN's existing chapters too.
+=====================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>[CHAPTER NUMBER] — [CHAPTER TITLE] | [WORK NAME]</title>
+
+<!-- Fonts: keep identical across every page in the studio for brand consistency -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+<!-- Stylesheet stack — see comment above -->
+<link rel="stylesheet" href="../assets/studio-core.css" />
+<link rel="stylesheet" href="../assets/origin-theme.css" />
+<link rel="stylesheet" href="../assets/origin-chrome.css" />
+</head>
+<body>
+
+<!-- ===== STUDIO NAV — do not edit per-page, keep identical everywhere ===== -->
+<nav>
+  <a href="../index.html" class="nav-logo">ProVisions Studio</a>
+  <a href="../index.html#works">Works</a>
+</nav>
+
+<!-- ===== BOOK BAR — breadcrumb + prev/next for this specific work =====
+     Update the three links below: the work's TOC, its bible/reference
+     page (delete this link if the work doesn't have one), and the
+     prev/next chapter files. Use <span class="disabled"> instead of
+     <a> for whichever end of the book has no prev or next. -->
+<div class="book-bar">
+  <div class="book-bar-inner">
+    <a href="index.html">[WORK NAME]</a>
+    <span class="book-bar-sep">&middot;</span>
+    <a href="bible.html">Series Bible</a>
+    <span class="book-bar-sep">&middot;</span>
+    <span class="book-bar-current">[ROMAN NUMERAL] — [CHAPTER TITLE]</span>
+    <div class="book-bar-prevnext">
+      <a href="[PREV_FILE].html">&larr; Prev</a>
+      <a href="[NEXT_FILE].html">Next &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER CONTENT ===== -->
+<section class="chapter-section" id="[ch-id]">
+<div class="wrapper">
+
+  <div class="chapter-header">
+    <div class="chapter-number">[ROMAN NUMERAL]</div>
+    <h2 class="chapter-title">[CHAPTER TITLE]</h2>
+  </div>
+
+  <div class="prose">
+    <p>[Opening paragraph goes here.]</p>
+    <p>[Another paragraph.]</p>
+  </div>
+
+  <div class="scene-break">* * *</div>
+
+  <div class="prose">
+    <p>[Next scene's prose.]</p>
+  </div>
+
+  <!-- Example HUD block — use sparingly, only for in-fiction System/
+       interface moments. Delete if this chapter doesn't need one. -->
+  <div class="hud">
+    <pre>
+  ⬡ EXAMPLE HUD BLOCK ⬡
+
+  [Replace or delete this entirely
+   if the chapter has no System
+   interface moment.]
+    </pre>
+  </div>
+
+  <div class="chapter-end">
+    <div class="chapter-end-line"></div>
+    <span class="chapter-end-label">End of [CHAPTER LABEL]</span>
+    <div class="chapter-end-line"></div>
+  </div>
+
+</div>
+</section>
+
+<!-- ===== CONTINUE READING — bottom prev/next cards =====
+     Delete whichever side doesn't apply (first/last chapter). -->
+<div class="continue-reading">
+  <div class="wrapper">
+    <div class="continue-grid">
+      <a class="continue-card prev" href="[PREV_FILE].html">
+        <span class="continue-label">&larr; Previous</span>
+        <span class="continue-title">[PREV ROMAN] — [PREV TITLE]</span>
+      </a>
+      <a class="continue-card next" href="[NEXT_FILE].html">
+        <span class="continue-label">Next &rarr;</span>
+        <span class="continue-title">[NEXT ROMAN] — [NEXT TITLE]</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrapper" style="text-align:center;">
+    <div class="footer-title">[WORK NAME]</div>
+    <div class="footer-sub">ProVisions Studio &nbsp;&middot;&nbsp; Working Draft &nbsp;&middot;&nbsp; [optional case file / tagline]</div>
+  </div>
+</footer>
+
+<!--
+=====================================================
+KDP POLISH TRACKER
+=====================================================
+Work: [WORK NAME]
+Chapter: [FILE STUB] — [ROMAN NUMERAL] — [CHAPTER TITLE]
+
+Status:
+  [ ] First Draft
+  [ ] Line Edit
+  [ ] Copy Edit / Proofread
+  [ ] Formatted for KDP
+
+Word Count (approx): ____
+Last Edited: YYYY-MM-DD
+Editor Notes:
+
+=====================================================
+-->
+
+</body>
+</html>

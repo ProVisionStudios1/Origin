@@ -1,0 +1,651 @@
+/* ============================================================
+   ORIGIN — WORK-SPECIFIC THEME
+   Loaded on top of studio-core.css for every page under
+   /origin/. Contains the biological HUD system, heartbeat
+   pulse animation, cover hero, series bible, and prose
+   styling unique to this story's visual identity.
+   ============================================================ */
+
+  /* ===== HEARTBEAT ANIMATION — signature element ===== */
+  @keyframes heartbeat {
+    0%   { box-shadow: 0 0 0 0 var(--amber-glow), inset 0 0 0 1px var(--amber-dim); }
+    14%  { box-shadow: 0 0 18px 4px var(--amber-glow), inset 0 0 0 1px var(--amber-mid); }
+    28%  { box-shadow: 0 0 4px 1px var(--amber-trace), inset 0 0 0 1px var(--amber-dim); }
+    42%  { box-shadow: 0 0 14px 3px var(--amber-glow), inset 0 0 0 1px var(--amber-mid); }
+    70%  { box-shadow: 0 0 2px 0px var(--amber-trace), inset 0 0 0 1px var(--amber-dim); }
+    100% { box-shadow: 0 0 0 0 var(--amber-glow), inset 0 0 0 1px var(--amber-dim); }
+  }
+
+  @keyframes textpulse {
+    0%, 100% { opacity: 0.88; }
+    50%       { opacity: 1; }
+  }
+
+  @keyframes fadeup {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scanline {
+    0%   { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+  }
+
+
+  /* ===== COVER ===== */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 40%, rgba(240,160,48,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(240,160,48,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.04) 3px,
+      rgba(0,0,0,0.04) 4px
+    );
+    pointer-events: none;
+  }
+
+  .cover-eyebrow {
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 40px;
+    animation: fadeup 0.8s ease both;
+  }
+
+  .cover-title {
+    font-family: var(--font-display);
+    font-size: clamp(120px, 18vw, 220px);
+    line-height: 0.88;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-shadow: 0 0 80px rgba(240,160,48,0.2);
+    animation: fadeup 0.9s 0.1s ease both;
+  }
+
+  .cover-sub {
+    font-family: var(--font-label);
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    margin-top: 20px;
+    animation: fadeup 0.9s 0.2s ease both;
+  }
+
+  .cover-rule {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--amber-mid), transparent);
+    margin: 40px auto;
+    animation: fadeup 0.9s 0.3s ease both;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeup 0.9s 0.35s ease both;
+  }
+
+  .cover-meta-item {
+    text-align: center;
+  }
+
+  .cover-meta-label {
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-value {
+    font-family: var(--font-label);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-2);
+    letter-spacing: 0.06em;
+  }
+
+  .cover-casefile {
+    margin-top: 50px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--amber-dim);
+    letter-spacing: 0.14em;
+    animation: fadeup 0.9s 0.4s ease both;
+  }
+
+  /* ===== SCROLL HINT ===== */
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-label);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeup 1.2s 0.6s ease both;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+  }
+
+
+  /* ===== SECTION DIVIDER ===== */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 0;
+  }
+
+  /* ===== SERIES BIBLE ===== */
+  .bible-section {
+    background: var(--bg-bible);
+    padding: 100px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 52px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 60px;
+    line-height: 1;
+  }
+
+  .bible-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .bible-card {
+    background: var(--bg-card);
+    padding: 32px 28px;
+  }
+
+  .bible-card.full {
+    grid-column: 1 / -1;
+  }
+
+  .bible-card-label {
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 14px;
+  }
+
+  .bible-card-name {
+    font-family: var(--font-label);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .bible-card-role {
+    font-family: var(--font-label);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber-mid);
+    margin-bottom: 14px;
+  }
+
+  .bible-card p {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+
+  /* ===== STATS TABLE ===== */
+  .stats-block {
+    background: var(--bg-hud);
+    border: 1px solid var(--amber-dim);
+    animation: heartbeat 1.8s ease-in-out infinite;
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+
+  .stats-block-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--amber);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .stats-block-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule-amber);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule-amber);
+    border: 1px solid var(--rule-amber);
+  }
+
+  .stat-cell {
+    background: var(--bg-hud);
+    padding: 16px 18px;
+    text-align: center;
+  }
+
+  .stat-abbr {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--text-2);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .stat-name {
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .stat-val {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--amber);
+    line-height: 1;
+    animation: textpulse 1.8s ease-in-out infinite;
+  }
+
+  .stat-val.locked {
+    color: var(--amber-dim);
+    font-size: 20px;
+    letter-spacing: 0.1em;
+  }
+
+  .stats-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule-amber);
+  }
+
+  .stats-meta-item {
+    text-align: center;
+  }
+
+  .stats-meta-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .stats-meta-value {
+    font-family: var(--font-label);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--amber-mid);
+    letter-spacing: 0.04em;
+  }
+
+
+  /* ===== CHAPTER SECTIONS ===== */
+  .chapter-section {
+    padding: 100px 0 80px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .chapter-header {
+    margin-bottom: 64px;
+  }
+
+  .chapter-number {
+    font-family: var(--font-display);
+    font-size: 140px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    opacity: 0.4;
+    margin-bottom: -20px;
+  }
+
+  .chapter-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    line-height: 1.1;
+    position: relative;
+    padding-bottom: 24px;
+  }
+
+  .chapter-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--amber), transparent);
+  }
+
+  /* ===== PROSE ===== */
+  .prose p {
+    margin-bottom: 1.7em;
+    color: var(--text);
+  }
+
+  .prose p:first-child::first-letter {
+    font-family: var(--font-display);
+    font-size: 4.2em;
+    line-height: 0.78;
+    float: left;
+    margin-right: 0.08em;
+    margin-top: 0.08em;
+    color: var(--amber);
+  }
+
+  .prose em {
+    font-style: italic;
+    color: var(--text);
+  }
+
+  .prose strong {
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .scene-break {
+    text-align: center;
+    margin: 48px 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+  }
+
+  .scene-break::before,
+  .scene-break::after {
+    content: '——';
+    color: var(--amber-dim);
+    margin: 0 12px;
+  }
+
+  /* ===== SYSTEM HUD — signature element ===== */
+  .hud {
+    background: var(--bg-hud);
+    border: 1px solid var(--amber-dim);
+    padding: 28px 32px;
+    margin: 36px 0;
+    position: relative;
+    animation: heartbeat 1.8s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  .hud::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--amber-mid), transparent);
+  }
+
+  .hud::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(240,160,48,0.015) 2px,
+      rgba(240,160,48,0.015) 3px
+    );
+    pointer-events: none;
+  }
+
+  .hud pre {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--amber);
+    white-space: pre;
+    animation: textpulse 1.8s ease-in-out infinite;
+    overflow-x: auto;
+  }
+
+  .hud-inline {
+    display: inline;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--amber);
+    animation: textpulse 1.8s ease-in-out infinite;
+    background: rgba(240,160,48,0.06);
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  /* System voice inline */
+  .system-voice {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--amber);
+    font-style: normal;
+    animation: textpulse 1.8s ease-in-out infinite;
+  }
+
+  /* ===== GAME INTERFACE HUD — clinical/digital, pre-integration ===== */
+  .game-hud {
+    background: #0A0E0A;
+    border: 1px solid #1A2E1A;
+    padding: 28px 32px;
+    margin: 36px 0;
+    position: relative;
+    box-shadow: 0 0 0 0 rgba(180,255,180,0.08);
+    overflow: hidden;
+  }
+
+  .game-hud::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #2A5A2A, transparent);
+  }
+
+  .game-hud::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(100,200,100,0.012) 2px,
+      rgba(100,200,100,0.012) 3px
+    );
+    pointer-events: none;
+  }
+
+  .game-hud pre {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #7DC87D;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .game-hud .game-prompt {
+    color: #C8E8C8;
+    font-weight: 700;
+  }
+
+  .game-hud .game-answer {
+    color: #4A8A4A;
+    font-style: italic;
+  }
+
+  .game-hud .game-system {
+    color: #AADDAA;
+  }
+
+  .game-hud .game-alert {
+    color: #E8F8A0;
+  }
+
+
+  /* ===== PROLOGUE HEADER ===== */
+  .prologue-header {
+    margin-bottom: 64px;
+  }
+
+  .prologue-eyebrow {
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #4A8A4A;
+    margin-bottom: 12px;
+  }
+
+  .prologue-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    line-height: 1.1;
+    position: relative;
+    padding-bottom: 24px;
+  }
+
+  .prologue-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, #4A8A4A, transparent);
+  }
+
+  .prologue-number {
+    font-family: var(--font-display);
+    font-size: 140px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    opacity: 0.4;
+    margin-bottom: -20px;
+  }
+  .chapter-end {
+    margin-top: 72px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .chapter-end-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .chapter-end-label {
+    font-family: var(--font-label);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+
+  /* ===== RESPONSIVE (origin-specific) ===== */
+  @media (max-width: 680px) {
+    .cover-title { font-size: clamp(80px, 22vw, 140px); }
+    .bible-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .chapter-number { font-size: 80px; }
+    .chapter-title { font-size: 32px; }
+    .section-title { font-size: 36px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hud, .stats-block { animation: none; }
+    .stat-val, .hud pre { animation: none; }
+  }

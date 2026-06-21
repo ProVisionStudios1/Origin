@@ -1,0 +1,248 @@
+/* ============================================================
+   STUDIO HOME — additive styles for index.html only.
+   Loaded on top of studio-core.css. Uses the same shared
+   tokens (--bg, --amber, fonts) for brand cohesion, but the
+   layout patterns here are unique to the hub page and not
+   meant to be reused by individual works.
+   ============================================================ */
+
+.studio-hero {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 140px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 35%, rgba(240,160,48,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.studio-mark {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--amber-mid);
+  margin-bottom: 28px;
+}
+
+.studio-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 9vw, 108px);
+  letter-spacing: 0.04em;
+  line-height: 1.02;
+  color: var(--white);
+  max-width: 900px;
+}
+
+.studio-hero p.studio-tagline {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text-2);
+  margin-top: 24px;
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+.studio-hero-rule {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, transparent, var(--amber-mid), transparent);
+  margin: 36px auto 0;
+}
+
+/* ===== WORKS SECTION ===== */
+.works-section {
+  padding: 100px 0 120px;
+  border-top: 1px solid var(--rule);
+}
+
+.works-eyebrow {
+  font-family: var(--font-label);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+
+.works-heading {
+  font-family: var(--font-display);
+  font-size: 40px;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 56px;
+}
+
+.work-card {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 28px;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--amber);
+  padding: 28px 32px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.2s, transform 0.2s;
+  margin-bottom: 16px;
+}
+
+.work-card:hover {
+  transform: translateX(4px);
+}
+
+.work-card-spine {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--amber-dim);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  justify-self: center;
+}
+
+.work-card-body { min-width: 0; }
+
+.work-card-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.work-card-meta {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber-mid);
+  margin-bottom: 10px;
+}
+
+.work-card-desc {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--text-2);
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.work-card-cta {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.work-card-coming-soon {
+  opacity: 0.5;
+  border-left-color: var(--text-muted);
+  pointer-events: none;
+}
+
+.work-card-coming-soon .work-card-cta { color: var(--text-muted); }
+
+/* ===== EMAIL CAPTURE ===== */
+.capture-section {
+  padding: 90px 0 120px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+.capture-eyebrow {
+  font-family: var(--font-label);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 16px;
+}
+
+.capture-heading {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.capture-sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-2);
+  max-width: 420px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+}
+
+.capture-form {
+  display: flex;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.capture-form input[type="email"] {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 14px 18px;
+  border-radius: 2px;
+}
+
+.capture-form input[type="email"]::placeholder { color: var(--text-muted); }
+.capture-form input[type="email"]:focus { outline: none; border-color: var(--amber-dim); }
+
+.capture-form button {
+  background: var(--amber);
+  color: #0A0D1A;
+  border: none;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0 26px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.capture-form button:hover { background: var(--amber-mid); }
+
+.capture-note {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 16px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 680px) {
+  .studio-hero { padding: 110px 24px 60px; }
+  .work-card { grid-template-columns: 1fr; text-align: left; }
+  .work-card-spine { display: none; }
+  .capture-form { flex-direction: column; }
+}
